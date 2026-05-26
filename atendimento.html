@@ -1,9 +1,16 @@
+<!--
+
+    GRUPO: Noam Felix, Gabriel Landi, Gabriel Neres, Maximiliano.
+    ADS, 1 Semestre Manhã.
+
+-->
+
 <!DOCTYPE html>
 <html lang="pt-br">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Painel de Atendimento</title>
+    <title id="tituloPainel">Painel de Atendimento</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.carousel.min.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.theme.default.min.css">
@@ -50,6 +57,14 @@
             background-color: #f8f9fa;
         }
 
+        .Logo{
+            height: 200px;
+            width: auto;
+        }
+
+        header{
+            background-color: #000;
+        }
         .next-notification {
             background-color: #fff3cd;
             border: 2px dashed #ffc107;
@@ -60,9 +75,21 @@
     </style>
 </head>
 <body class="bg-light">
-    <header class="bg-primary text-white d-flex justify-content-between align-items-center px-4 py-3">
-        <h1>Painel de Atendimento</h1>
-        <div id="relogio" style="font-family: monospace; font-size: 2rem; font-weight: bold;">00:00:00</div>
+    <header class="bg-dark text-white d-flex justify-content-between align-items-center px-4 py-3">
+        <div style="flex:1;">
+            <h1>Painel de Atendimento</h1>
+        </div>
+        <div style="flex:1; text-align:center;">
+            <img src="logo/FullLogo.jpg" class="Logo" alt="">
+        </div>
+        <div style="flex:1; text-align:right;">
+            <div id="relogio" style="font-family: monospace; font-size: 2rem; font-weight: bold;">00:00:00</div>
+        </div>
+
+        <select id="languageSelect" class="form-select mt-2 style="width: 50px;">
+            <option value="pt">Português</option>
+            <option value="en">English</option>
+        </select>
     </header>
 
     <div class="container-fluid">
@@ -70,7 +97,7 @@
             <div class="col-md-4">
                 <div class="card mt-3">
                     <div class="card-header bg-info text-white">
-                        <h2>Entrada de Clientes</h2>
+                        <h2 id="entradaClientes">Entrada de Clientes</h2>
                     </div>
                     <div class="card-body">
                         <div class="mb-3">
@@ -80,7 +107,7 @@
                                 <option value="Prioritário">Prioritário</option>
                                 <option value="professor">Professor Lobianco</option>
                             </select>
-                            <button id="generateTicket" class="btn btn-success btn-lg w-100">Gerar Senha</button>
+                            <button id="generateTicket" class="btn btn-success btn-lg w-100"><span id="textoBotaoSenha">Gerar Senha</span></button>
                         </div>
                         <div class="ticket-list text-center">
                             <h4>Fila de Espera:</h4>
@@ -101,22 +128,40 @@
                             <div class="item"><img src="gifs/gif1.gif" alt="GIF1"></div>
                             <div class="item"><img src="gifs/gif2.gif" alt="GIF2"></div>
                             <div class="item"><img src="gifs/gif3.webp" alt="GIF3"></div>
+                            <div class="alert alert-success mt-3 text-center shadow">
+                            <h4 class="fw-bold">🎉 Promoção do Dia</h4>
+
+                            <p class="m-0">
+                                Atendimento VIP com 20% de desconto!
+                            </p>
+                            </div>
+
                         </div>
-                        
                         <div id="nextAlert" class="next-notification text-center mt-3" style="display: none;">
+                            <div class="alert alert-success mt-3 text-center shadow"></div>
+
                             <small class="text-muted fw-bold">PRÓXIMO A SER CHAMADO:</small>
                             <div id="nextTicketInfo" class="h4 m-0 text-dark">---</div>
                         </div>
                     </div>
                 </div>
             </div>
-
+            
             <div class="col-md-4">
                 <div class="card mt-3">
                     <div class="card-header bg-success text-white">
                         <h2>Controle do Atendente</h2>
                     </div>
                     <div class="card-body text-center">
+
+                        <select id="tipoChamada" class="form-select mb-2">
+                        <option value="completo">Número + Nome</option>
+                        <option value="numero">Só Número</option>
+                        <option value="nome">Só Nome</option>
+                        </select>
+
+                        <input type="text" id="guiche" class="form-control mb-2" placeholder="Guichê (ex: 1)">
+
                         <button id="attendTicket" class="btn btn-warning btn-lg w-100 mb-4">
                             Chamar Próximo
                         </button>
@@ -124,6 +169,19 @@
                             <h4>Histórico de Chamadas:</h4>
                             <div id="attendedTickets" class="mt-3">
                                 </div>
+                                <div class="card mt-3">
+                            <div class="card-header bg-primary text-white">
+                                Avaliação
+                            </div>
+
+                            <div class="card-body text-center">
+                                <button class="btn btn-outline-warning">⭐ aula de algoritmo</button><br>
+                                <button class="btn btn-outline-warning">⭐⭐</button><br>
+                                <button class="btn btn-outline-warning">⭐⭐⭐</button><br>
+                                <button class="btn btn-outline-warning">⭐⭐⭐⭐</button><br>
+                                <button class="btn btn-outline-warning">⭐⭐⭐⭐⭐ férias</button><br>
+                            </div>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -157,6 +215,51 @@
                 </div>
             </div>
         </div>
+        
+    <div class="row mt-4">
+        <div class="col">
+            <div class="card shadow">
+                <div class="card-header bg-dark text-white">
+                    <h2>Informações da Empresa</h2>
+                </div>
+
+                <div class="card-body text-center">
+
+                    <h3 class="text-primary">BoaComida & Gostosa</h3>
+
+                    <p>
+                        Nossa missão é oferecer uma comida boa e de forma rápida aos nossos clientes.
+                    </p>
+
+                    <div class="row mt-4">
+
+                        <div class="col-md-4">
+                            <h5>Missão</h5>
+                            <p>
+                                Garantir uma boa experiência.
+                            </p>
+                        </div>
+
+                        <div class="col-md-4">
+                            <h5>Visão</h5>
+                            <p>
+                                Ser referência em almoços no Planeta.
+                            </p>
+                        </div>
+
+                        <div class="col-md-4">
+                            <h5>Lema</h5>
+                            <p>
+                                Qualidade e Excelência no atendimento.
+                            </p>
+                        </div>
+
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>        
     </div>
 
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
@@ -171,6 +274,75 @@
         const maxDisplayedTickets = 8;
         const tempoMedioPorAtendimento = 5; 
 
+        carregarEstado();
+
+        function falartexto(texto){
+            const fala = new SpeechSynthesisUtterance(texto);
+            fala.lang = 'pt-BR';
+            fala.rate = 1;
+            fala.pitch = 1;
+            speechSynthesis.speak(fala);
+        }
+
+        let filaExterna = [];
+
+        async function carregarFilaDoSistema() {
+            try {
+                const resposta = await fetch("fila.json");
+                const dados = await resposta.json();
+
+                filaExterna = dados.fila || [];
+
+                const locais = generatedTickets.filter(t => !t.sync);
+
+                const todos = [...filaExterna];
+
+                locais.forEach(local => {
+                    const existe = todos.some(t => t.numero === local.numero);
+                    if (!existe) todos.push(local);
+                });
+
+                generatedTickets = todos.map(t => ({
+                    numero: t.numero,
+                    nome: t.nome,
+                    categoria: t.categoria,
+                    sync: t.sync === false ? false : true
+                }));
+
+                atualizarUI();
+                salvarEstado();
+            } catch (erro) {
+                console.error("Erro ao carregar fila:", erro);
+            }
+        }
+
+        function salvarEstado() {
+            const estado = {
+                ticketCounter,
+                generatedTickets,
+                attendedTickets
+            };
+
+            localStorage.setItem("painel_fila", JSON.stringify(estado));
+        }
+
+        function carregarEstado() {
+            const dados = localStorage.getItem("painel_fila");
+
+            if (!dados) return;
+
+            const estado = JSON.parse(dados);
+
+            ticketCounter = estado.ticketCounter ?? 1000;
+            generatedTickets = estado.generatedTickets ?? [];
+            attendedTickets = estado.attendedTickets ?? [];
+
+            atualizarUI();
+            salvarEstado();
+        }
+        setInterval(carregarFilaDoSistema, 5000);
+        carregarFilaDoSistema();
+
         function atualizarHora() {
             const agora = new Date();
             const tempo = agora.toLocaleTimeString('pt-BR');
@@ -179,20 +351,78 @@
         setInterval(atualizarHora, 1000);
         atualizarHora();
 
+        function calcularTempoEspera() {
+            const tempoPorCategoria = {
+            "Normal": 5,
+            "Prioritário": 3
+            };
+
+            let tempoTotal = 0;
+
+            generatedTickets.forEach(ticket => {
+            tempoTotal += tempoPorCategoria[ticket.categoria] || 5;
+            });
+
+            return tempoTotal;
+        }
+
         function atualizarTempoEspera() {
-            const pessoasNaEspera = generatedTickets.length;
-            const estimativa = pessoasNaEspera * tempoMedioPorAtendimento;
-            $('#waitTime').text(estimativa);
+        const tempo = calcularTempoEspera();
+        $('#waitTime').text(tempo);
         }
 
         function atualizarNotificacaoProximo() {
-            if (generatedTickets.length > 0) {
-                const proximo = generatedTickets[generatedTickets.length - 1];
-                $('#nextAlert').fadeIn();
-                $('#nextTicketInfo').text(`${proximo.numero} - ${proximo.nome} (${proximo.categoria})`);
-            } else {
+            if (generatedTickets.length === 0) {
                 $('#nextAlert').fadeOut();
+                return;
             }
+
+            let proximo;
+
+            const indexPrioritario = generatedTickets.findIndex(
+                t => t.categoria === "Prioritário"
+            );
+
+            if (indexPrioritario !== -1) {
+                proximo = generatedTickets[indexPrioritario];
+            } else {
+                proximo = generatedTickets[0];
+            }
+
+            $('#nextAlert').fadeIn();
+            $('#nextTicketInfo').text(
+                `${proximo.numero} - ${proximo.nome} (${proximo.categoria})`
+            );
+        }
+
+        function montarMensagem(ticket) {
+            const tipo = $('#tipoChamada').val();
+            const guiche = $('#guiche').val();
+
+            let mensagem = "";
+
+            if (tipo === "numero") {
+                mensagem = `Senha ${ticket.numero}`;
+            } else if (tipo === "nome") {
+                mensagem = `${ticket.nome}`;
+            } else {
+                mensagem = `Senha ${ticket.numero}, ${ticket.nome}`;
+            }
+
+            
+            if (guiche) {
+                mensagem += `, dirigir-se ao guichê ${guiche}`;
+            } else {
+                mensagem += `, dirigir-se ao atendimento`;
+            }
+
+            
+            if (ticket.categoria === "Prioritário") {
+                mensagem = "Atendimento prioritário: " + mensagem;
+            }
+
+            return mensagem;
+            
         }
 
         // Inicializa o carrossel
@@ -210,7 +440,6 @@
         $('#generateTicket').click(function() {
             const categoria = $('#ticketCategory').val();
 
-
             if (categoria === "professor") {
             alert("Pra vc não tem nada");
             return; // interrompe a execução
@@ -225,22 +454,30 @@
             const novoObjetoTicket = {
                 numero: numCompleto,
                 nome: nomeCliente,
-                categoria: categoria
+                categoria: categoria,
+                sync: false
             };
-
-            generatedTickets.unshift(novoObjetoTicket); 
+            
+            generatedTickets.push(novoObjetoTicket);
             
             $('#lastGenerated').text(numCompleto);
-            $('#userName').val(""); // Limpa o campo
+            $('#userName').val(""); 
             
+            atualizarUI();
+            salvarEstado();
+        });
+
+        function atualizarUI() {
             updateGeneratedTicketsDisplay();
+            updateAttendedTicketsDisplay();
             atualizarTempoEspera();
             atualizarNotificacaoProximo();
-        });
+        }
         
         // Atender próxima senha
         $('#attendTicket').click(function() {
-             if (generatedTickets.length > 0) {
+        
+        if (generatedTickets.length > 0) {
 
         const indexPrioritario = generatedTickets.findIndex(t => t.categoria === "Prioritário");
 
@@ -249,18 +486,22 @@
         if (indexPrioritario !== -1) {
             ticketChamado = generatedTickets.splice(indexPrioritario, 1)[0];
         } else {
-            ticketChamado = generatedTickets.pop();
+            ticketChamado = generatedTickets.shift();
         }
 
         attendedTickets.unshift(ticketChamado); 
         
         $('#currentTicket').text(ticketChamado.numero);
         $('#currentName').text(ticketChamado.nome);
-        
+
+        const mensagem = montarMensagem(ticketChamado);
+        falartexto(mensagem);
+
         updateGeneratedTicketsDisplay();
         updateAttendedTicketsDisplay();
         atualizarTempoEspera();
         atualizarNotificacaoProximo();
+        salvarEstado();
         }   
         });
 
@@ -299,6 +540,56 @@
                 `);
             });
         }
+        const traducoes = {
+
+                pt: {
+                    titulo: "Painel de Atendimento",
+                    entrada: "Entrada de Clientes",
+                    gerar: "Gerar Senha"
+                },
+
+                en: {
+                    titulo: "Service Panel",
+                    entrada: "Customer Entry",
+                    gerar: "Generate Ticket"
+                }
+
+            };
+
+            $('#languageSelect').change(function () {
+
+                const idioma = $(this).val();
+
+                $('#tituloPainel').text(traducoes[idioma].titulo);
+
+                $('#entradaClientes').text(traducoes[idioma].entrada);
+
+                $('#textoBotaoSenha').text(traducoes[idioma].gerar);
+
+            });
+            
+            setInterval(() => {
+            const comando = localStorage.getItem("controleRemoto");
+
+            if (!comando) return;
+
+            if (comando === "chamar") {
+                document.getElementById("attendTicket").click();
+            }
+
+            if (comando === "resetar") {
+                generatedTickets = [];
+                attendedTickets = [];
+                atualizarUI();
+                salvarEstado();
+            }
+
+            if (comando === "pausar") {
+                alert("Sistema pausado pelo controle remoto");
+            }
+
+            localStorage.removeItem("controleRemoto");
+        }, 1000);
 
     </script>
 </body>

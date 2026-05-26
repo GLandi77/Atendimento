@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Controle</title>
+</head>
+<body>
+
+<button onclick="enviar('chamar')">Chamar próximo</button>
+<button onclick="enviar('resetar')">Resetar fila</button>
+<button onclick="enviar('pausar')">Pausar sistema</button>
+
+<script>
+function enviar(cmd) {
+    localStorage.setItem("controleRemoto", cmd);
+}
+</script>
+
+</body>
+</html>
